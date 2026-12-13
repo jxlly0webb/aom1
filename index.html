@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aom Jelly Store | Coquette Aesthetic Store</title>
+    
+    <!-- Google Fonts: Prompt สำหรับภาษาไทยที่อ่านง่าย ทันสมัย และ Playfair Display สำหรับหัวข้อสไตล์ Coquette -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome สำหรับไอคอน -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- กำหนดค่าสีหลักตามรูป Color Palette (Coquette Aesthetic) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'coffee-bean': '#6F4E37',
+                        'ivory-mist': '#FFF8E7',
+                        'soft-blush': '#F7DAD9',
+                        'lemon-chiffon': '#FBF2C0',
+                        'cotton-rose': '#FFD0CD',
+                    },
+                    fontFamily: {
+                        'sans': ['Prompt', 'sans-serif'],
+                        'serif': ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* สไตล์ตกแต่งเพิ่มเติมสำหรับความละมุน อบอุ่นเหมือนอยู่บ้าน (Warm & Cozy Home) */
+        body {
+            background-color: #FFF8E7;
+            color: #6F4E37;
+            background-image: 
+                radial-gradient(circle at 18% 12%, rgba(251, 242, 192, 0.75) 0%, transparent 55%),
+                radial-gradient(circle at 82% 85%, rgba(247, 218, 217, 0.5) 0%, transparent 55%),
+                radial-gradient(circle at 50% 45%, rgba(255, 248, 231, 0.9) 0%, transparent 70%),
+                radial-gradient(rgba(111, 78, 55, 0.08) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+        }
+
+        /* เงาอุ่นๆ นุ่มนวลเหมือนแสงแดดส่องผ่านผ้าม่าน */
+        .coquette-shadow {
+            box-shadow: 0 8px 24px -6px rgba(111, 78, 55, 0.10), 0 4px 12px -2px rgba(251, 242, 192, 0.65);
+        }
+
+        /* ขอบเส้นบางสีน้ำตาลโกโก้อุ่นๆ */
+        .coquette-card-border {
+            border: 1.5px solid rgba(111, 78, 55, 0.16);
+        }
+
+        /* กรอบย่อยด้านในโทนครีมอบอุ่น */
+        .coquette-inner-card {
+            box-shadow: none;
+            transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+
+        .coquette-inner-card:hover {
+            transform: translateY(-1px);
+            background-color: #FFFDF9;
+        }
+
+        /* วงแหวนโลโก้อบอุ่นละมุน */
+        .logo-ring-soft {
+            box-shadow: 0 0 0 6px rgba(251, 242, 192, 0.65), 0 6px 18px rgba(111, 78, 55, 0.08);
+        }
+
+        .btn-hover-effect {
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 14px -3px rgba(111, 78, 55, 0.08);
+        }
+        
+        .btn-hover-effect:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -4px rgba(111, 78, 55, 0.14);
+        }
+
+        .btn-hover-effect:active {
+            transform: translateY(0px);
+        }
+
+        /* ซ่อน Scrollbar สำหรับ Modal แต่ยังเลื่อนได้ */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* แอนิเมชันโน้ตดนตรีเบาๆ เมื่อเปิดเพลง */
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .music-playing {
+            animation: pulse-soft 2.2s infinite ease-in-out;
+        }
+
+        /* พื้นหลังเคลื่อนไหวพลิ้วไหวเบาๆ สไตล์ Coquette */
+        @keyframes sway-float-1 {
+            0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            33% { transform: translate(22px, -28px) scale(1.05) rotate(3deg); }
+            66% { transform: translate(-18px, 16px) scale(0.97) rotate(-2deg); }
+        }
+
+        @keyframes sway-float-2 {
+            0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            40% { transform: translate(-26px, -20px) scale(1.06) rotate(-4deg); }
+            75% { transform: translate(20px, 24px) scale(0.96) rotate(2deg); }
+        }
+
+        @keyframes drift-gentle {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(-5deg); opacity: 0.4; }
+            50% { transform: translateY(-18px) translateX(10px) rotate(6deg); opacity: 0.7; }
+        }
+
+        .bg-blob-1 {
+            animation: sway-float-1 14s ease-in-out infinite;
+        }
+
+        .bg-blob-2 {
+            animation: sway-float-2 18s ease-in-out infinite;
+        }
+
+        .bg-blob-3 {
+            animation: sway-float-1 16s ease-in-out infinite reverse;
+        }
+
+        .bg-sparkle-1 {
+            animation: drift-gentle 7s ease-in-out infinite;
+        }
+
+        .bg-sparkle-2 {
+            animation: drift-gentle 9s ease-in-out infinite 2s;
+        }
+
+        .bg-sparkle-3 {
+            animation: drift-gentle 8s ease-in-out infinite 4s;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start py-8 px-4 sm:px-6 selection:bg-cotton-rose selection:text-coffee-bean relative overflow-x-hidden">
+
+    <!-- เลเยอร์พื้นหลังเคลื่อนไหวพลิ้วไหวเบาๆ (แสงแดดอุ่นๆ เหมือนอยู่บ้าน) -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+        <!-- กลุ่มแสงสีพาสเทลอบอุ่นลอยพลิ้วไหว -->
+        <div class="bg-blob-1 absolute -top-16 -left-16 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-lemon-chiffon/85 blur-3xl"></div>
+        <div class="bg-blob-2 absolute top-1/3 -right-20 w-80 h-80 sm:w-[26rem] sm:h-[26rem] rounded-full bg-soft-blush/55 blur-3xl"></div>
+        <div class="bg-blob-3 absolute -bottom-20 left-1/4 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-lemon-chiffon/75 blur-3xl"></div>
+
+        <!-- สัญลักษณ์น่ารักๆ ลอยพลิ้วไหวเบาๆ -->
+        <span class="bg-sparkle-1 absolute top-[14%] left-[10%] text-coffee-bean/30 text-lg select-none">୨୧</span>
+        <span class="bg-sparkle-2 absolute top-[28%] right-[12%] text-coffee-bean/25 text-base select-none">✦</span>
+        <span class="bg-sparkle-3 absolute top-[58%] left-[8%] text-coffee-bean/25 text-sm select-none">♡</span>
+        <span class="bg-sparkle-1 absolute top-[72%] right-[10%] text-coffee-bean/30 text-lg select-none">୨୧</span>
+        <span class="bg-sparkle-2 absolute bottom-[12%] left-[16%] text-coffee-bean/25 text-base select-none">✦</span>
+    </div>
+
+    <!-- คอนเทนเนอร์หลักขนาดเหมาะกับมือถือ (Mobile-First) -->
+    <main class="w-full max-w-md mx-auto flex flex-col items-center relative z-10">
+
+        <!-- ==========================================
+             ส่วนที่ 1: โลโก้ (วงกลมหมายเลข 1 ตามแบบร่าง)
+             ========================================== -->
+        <header class="flex flex-col items-center w-full mb-6">
+            <div class="relative group">
+                <!-- ริบบิ้นตกแต่งสไตล์ Coquette ด้านบน -->
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-10 text-coffee-bean bg-soft-blush px-2.5 py-0.5 rounded-full text-xs border border-coffee-bean/20">
+                    🎀
+                </div>
+                
+                <!-- กรอบโลโก้วงกลมละมุน โทนหวาน -->
+                <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-soft-blush/90 p-1.5 coquette-card-border logo-ring-soft flex items-center justify-center overflow-hidden">
+                    <!-- ภาพวาดเวกเตอร์แมวสีขาวขี้อ้อน ละมุนน่ารัก -->
+                    <svg viewBox="0 0 200 200" class="w-full h-full rounded-full bg-[#FFFDF8]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="โลโก้น้องแมวสีขาว">
+                        <!-- พื้นหลังแสงอุ่นอ่อนๆ ด้านหลังน้องแมว -->
+                        <circle cx="100" cy="100" r="96" fill="#FFF8E7"/>
+                        <circle cx="100" cy="108" r="76" fill="#FBF2C0" opacity="0.65"/>
+
+                        <!-- หูซ้าย -->
+                        <path d="M52 86 L43 38 C42 32 49 29 54 33 L84 58 Z" fill="#FFFFFF" stroke="#6F4E37" stroke-width="4.5" stroke-linejoin="round"/>
+                        <path d="M56 76 L50 45 L74 63 Z" fill="#FFD0CD"/>
+
+                        <!-- หูขวา -->
+                        <path d="M148 86 L157 38 C158 32 151 29 146 33 L116 58 Z" fill="#FFFFFF" stroke="#6F4E37" stroke-width="4.5" stroke-linejoin="round"/>
+                        <path d="M144 76 L150 45 L126 63 Z" fill="#FFD0CD"/>
+
+                        <!-- ลำตัวและอุ้งเท้าน้อยๆ โผล่มาอ้อน -->
+                        <path d="M56 175 C56 146 76 135 100 135 C124 135 144 146 144 175" fill="#FFFFFF" stroke="#6F4E37" stroke-width="4.5" stroke-linecap="round"/>
+
+                        <!-- ใบหน้าน้องแมวกลมนุ่มฟู -->
+                        <ellipse cx="100" cy="104" rx="58" ry="48" fill="#FFFFFF" stroke="#6F4E37" stroke-width="4.5"/>
+
+                        <!-- ปอยผมปุยขนเล็กๆ บนหัว -->
+                        <path d="M93 57 Q100 49 105 56 Q110 51 113 58" fill="none" stroke="#6F4E37" stroke-width="3.5" stroke-linecap="round"/>
+
+                        <!-- แก้มชมพูระเรื่อละมุน -->
+                        <ellipse cx="66" cy="112" rx="11" ry="6.5" fill="#FFD0CD" opacity="0.85"/>
+                        <ellipse cx="134" cy="112" rx="11" ry="6.5" fill="#FFD0CD" opacity="0.85"/>
+
+                        <!-- ดวงตากลมโตเป็นประกายขี้อ้อน -->
+                        <!-- ตาซ้าย -->
+                        <circle cx="76" cy="99" r="8.5" fill="#6F4E37"/>
+                        <circle cx="73.5" cy="96" r="3.2" fill="#FFFFFF"/>
+                        <circle cx="79" cy="102" r="1.5" fill="#FFFFFF"/>
+                        <!-- ขนตาซ้าย -->
+                        <path d="M66 96 L62 93" stroke="#6F4E37" stroke-width="2.5" stroke-linecap="round"/>
+
+                        <!-- ตาขวา -->
+                        <circle cx="124" cy="99" r="8.5" fill="#6F4E37"/>
+                        <circle cx="121.5" cy="96" r="3.2" fill="#FFFFFF"/>
+                        <circle cx="127" cy="102" r="1.5" fill="#FFFFFF"/>
+                        <!-- ขนตาขวา -->
+                        <path d="M134 96 L138 93" stroke="#6F4E37" stroke-width="2.5" stroke-linecap="round"/>
+
+                        <!-- คิ้วอ้อนๆ เอียงนิดๆ -->
+                        <path d="M70 85 Q76 82 82 85" fill="none" stroke="#6F4E37" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M118 85 Q124 82 130 85" fill="none" stroke="#6F4E37" stroke-width="2.5" stroke-linecap="round"/>
+
+                        <!-- จมูกชมพูจิ๋ว -->
+                        <path d="M96 108 Q100 106 104 108 L100 112.5 Z" fill="#F7DAD9" stroke="#6F4E37" stroke-width="2" stroke-linejoin="round"/>
+
+                        <!-- ปากยิ้มแมวเหมียว :3 -->
+                        <path d="M91 116 Q95.5 121 100 115 Q104.5 121 109 116" fill="none" stroke="#6F4E37" stroke-width="3" stroke-linecap="round"/>
+
+                        <!-- หนวดแมวซ้าย-ขวา -->
+                        <path d="M48 103 L35 100 M48 111 L35 113" stroke="#6F4E37" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M152 103 L165 100 M152 111 L165 113" stroke="#6F4E37" stroke-width="2.5" stroke-linecap="round"/>
+
+                        <!-- ปลอกคอและโบว์สีชมพูละมุน -->
+                        <path d="M73 147 Q100 156 127 147" fill="none" stroke="#F7DAD9" stroke-width="7" stroke-linecap="round"/>
+                        <path d="M73 147 Q100 156 127 147" fill="none" stroke="#6F4E37" stroke-width="2.5" stroke-linecap="round"/>
+                        <!-- โบว์ตรงกลาง -->
+                        <path d="M100 152 L87 144 L87 160 Z" fill="#FFD0CD" stroke="#6F4E37" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M100 152 L113 144 L113 160 Z" fill="#FFD0CD" stroke="#6F4E37" stroke-width="2.5" stroke-linejoin="round"/>
+                        <circle cx="100" cy="152" r="4.5" fill="#FBF2C0" stroke="#6F4E37" stroke-width="2.5"/>
+
+                        <!-- อุ้งเท้าขาวนุ่มนิ่มเกาะขอบด้านล่าง -->
+                        <ellipse cx="75" cy="168" rx="12" ry="9" fill="#FFFFFF" stroke="#6F4E37" stroke-width="3.5"/>
+                        <ellipse cx="125" cy="168" rx="12" ry="9" fill="#FFFFFF" stroke="#6F4E37" stroke-width="3.5"/>
+
+                        <!-- หัวใจดวงน้อยลอยข้างๆ เพิ่มความขี้อ้อน -->
+                        <path d="M156 68 C156 64 150 64 150 68 C150 64 144 64 144 68 C144 73 150 77 150 77 C150 77 156 73 156 68 Z" fill="#FFD0CD" stroke="#6F4E37" stroke-width="1.8"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- ==========================================
+                 ส่วนที่ 2: ชื่อร้าน (หมายเลข 2 ตามแบบร่าง)
+                 ========================================== -->
+            <div class="mt-4 text-center w-full">
+                <div class="inline-block bg-[#FFFDF8]/90 backdrop-blur-xs px-6 py-2 rounded-full coquette-card-border coquette-shadow">
+                    <h1 class="text-lg sm:text-xl font-semibold tracking-wide text-coffee-bean flex items-center justify-center gap-2">
+                        <span class="text-xs text-cotton-rose">୨୧</span>
+                        Aom Jelly Store
+                        <span class="text-xs text-cotton-rose">୨୧</span>
+                    </h1>
+                </div>
+                <p class="text-xs sm:text-sm text-coffee-bean/80 mt-2 font-light">
+                    รับออกแบบ • งานสั่งทำพิเศษ • บริการด้วยใจ ♡
+                </p>
+            </div>
+        </header>
+
+        <!-- ==========================================
+             ส่วนที่ 3: รูปรายละเอียด (กรอบใหญ่หมายเลข 3 ตามแบบร่าง)
+             ========================================== -->
+        <section class="w-full mb-7" aria-label="รายละเอียดและโปรโมชัน">
+            <div class="w-full bg-[#FFFDF8]/90 backdrop-blur-xs rounded-3xl p-3.5 coquette-card-border coquette-shadow relative overflow-hidden">
+                <!-- ป้ายกำกับมุมบน -->
+                <div class="flex items-center justify-between mb-2.5 px-1">
+                    <span class="text-xs font-medium bg-lemon-chiffon text-coffee-bean px-3 py-1 rounded-full border border-coffee-bean/15">
+                        ✨ รายละเอียด / เรทราคา
+                    </span>
+                </div>
+
+                <!-- กรอบรายละเอียดและเรทราคาหลัก (โทนอบอุ่นละมุนเหมือนอยู่บ้าน) -->
+                <div onclick="openModal('detail-modal')" class="cursor-pointer rounded-2xl overflow-hidden bg-ivory-mist/90 border border-coffee-bean/10 p-3.5 sm:p-4 relative group transition-all hover:bg-ivory-mist">
+                    <div class="space-y-3.5 text-coffee-bean">
+                        
+                        <!-- หมวดที่ 1: เว็บไซต์หน้าร้าน only -->
+                        <div class="bg-[#FFFDF9] rounded-2xl p-3.5 border border-coffee-bean/12 coquette-inner-card">
+                            <h2 class="text-xs sm:text-sm font-semibold bg-lemon-chiffon text-coffee-bean px-3 py-1 rounded-full inline-block mb-2.5 border border-coffee-bean/12">
+                                🎀 เว็บไซต์หน้าร้าน only
+                            </h2>
+                            <ul class="space-y-1.5 text-xs sm:text-[13px]">
+                                <li class="flex justify-between items-center border-b border-dashed border-coffee-bean/15 pb-1">
+                                    <span>ไม่เกิน 400 lines</span>
+                                    <span class="font-semibold bg-lemon-chiffon/80 px-2 py-0.5 rounded-full">149 ฿</span>
+                                </li>
+                                <li class="flex justify-between items-center border-b border-dashed border-coffee-bean/15 pb-1">
+                                    <span>401–600</span>
+                                    <span class="font-semibold bg-lemon-chiffon/80 px-2 py-0.5 rounded-full">189 ฿</span>
+                                </li>
+                                <li class="flex justify-between items-center border-b border-dashed border-coffee-bean/15 pb-1">
+                                    <span>601–1,000</span>
+                                    <span class="font-semibold bg-lemon-chiffon/80 px-2 py-0.5 rounded-full">239 ฿</span>
+                                </li>
+                                <li class="flex justify-between items-center border-b border-dashed border-coffee-bean/15 pb-1">
+                                    <span>1,001–1,300</span>
+                                    <span class="font-semibold bg-lemon-chiffon/80 px-2 py-0.5 rounded-full">299 ฿</span>
+                                </li>
+                                <li class="flex justify-between items-center pt-0.5">
+                                    <span>1,301–1,500</span>
+                                    <span class="font-semibold bg-lemon-chiffon/80 px-2 py-0.5 rounded-full">349 ฿</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- หมวดที่ 2: เว็บไซต์แบบเต็มระบบ หน้าร้าน หลังร้าน -->
+                        <div class="bg-[#FFFDF9] rounded-2xl p-3.5 border border-coffee-bean/12 coquette-inner-card">
+                            <h2 class="text-xs sm:text-sm font-semibold bg-soft-blush/90 text-coffee-bean px-3 py-1 rounded-full inline-block mb-2.5 border border-coffee-bean/12">
+                                ✨ เว็บไซต์แบบเต็มระบบ หน้าร้าน หลังร้าน
+                            </h2>
+                            <ul class="space-y-1.5 text-xs sm:text-[13px]">
+                                <li class="flex justify-between items-center border-b border-dashed border-coffee-bean/15 pb-1">
+                                    <span>600–1,000</span>
+                                    <span class="font-semibold bg-soft-blush/80 px-2 py-0.5 rounded-full">599 ฿</span>
+                                </li>
+                                <li class="flex justify-between items-center border-b border-dashed border-coffee-bean/15 pb-1">
+                                    <span>1,001–1,400</span>
+                                    <span class="font-semibold bg-soft-blush/80 px-2 py-0.5 rounded-full">799 ฿</span>
+                                </li>
+                                <li class="flex justify-between items-center border-b border-dashed border-coffee-bean/15 pb-1">
+                                    <span>1,401–1,600</span>
+                                    <span class="font-semibold bg-soft-blush/80 px-2 py-0.5 rounded-full">999 ฿</span>
+                                </li>
+                                <li class="flex justify-between items-center border-b border-dashed border-coffee-bean/15 pb-1">
+                                    <span>1,601–2,000</span>
+                                    <span class="font-semibold bg-soft-blush/80 px-2 py-0.5 rounded-full">1,199 ฿</span>
+                                </li>
+                                <li class="flex justify-between items-center pt-0.5">
+                                    <span>2,001–2,500</span>
+                                    <span class="font-semibold bg-soft-blush/80 px-2 py-0.5 rounded-full">1,499฿</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+
+                    <div class="absolute inset-0 bg-soft-blush/0 group-hover:bg-soft-blush/10 transition-colors flex items-end justify-center pb-2 pointer-events-none">
+                        <span class="opacity-0 group-hover:opacity-100 bg-white/95 text-coffee-bean text-[11px] px-3 py-1 rounded-full border border-coffee-bean/15 transition-opacity">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> แตะเพื่อขยาย
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             ส่วนที่ 4 - 7: ปุ่มเมนูหลัก 4 ปุ่ม (เรียง 2x2 ตามแบบร่าง)
+             [4] ตัวอย่างงาน      [5] คอนแทคร้าน
+             [6] ลิงค์คิวงาน       [7] ดูคิวงาน
+             ========================================== -->
+        <nav class="w-full grid grid-cols-2 gap-3.5 sm:gap-4 mb-8" aria-label="เมนูหลัก">
+            
+            <!-- ปุ่ม 4: ตัวอย่างงาน -->
+            <button onclick="openModal('portfolio-modal')" class="btn-hover-effect bg-soft-blush/85 hover:bg-soft-blush text-coffee-bean rounded-3xl p-4 coquette-card-border flex flex-col items-center justify-center text-center gap-2 group">
+                <div class="w-10 h-10 rounded-full bg-[#FFFDF8] flex items-center justify-center text-coffee-bean border border-coffee-bean/15 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-images text-base"></i>
+                </div>
+                <div>
+                    <span class="block font-medium text-sm sm:text-base">ตัวอย่างงาน</span>
+                    <span class="block text-[11px] text-coffee-bean/70 font-light">Portfolio</span>
+                </div>
+            </button>
+
+            <!-- ปุ่ม 5: คอนแทคร้าน -->
+            <button onclick="openModal('contact-modal')" class="btn-hover-effect bg-lemon-chiffon/90 hover:bg-lemon-chiffon text-coffee-bean rounded-3xl p-4 coquette-card-border flex flex-col items-center justify-center text-center gap-2 group">
+                <div class="w-10 h-10 rounded-full bg-[#FFFDF8] flex items-center justify-center text-coffee-bean border border-coffee-bean/15 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-envelope-open-text text-base"></i>
+                </div>
+                <div>
+                    <span class="block font-medium text-sm sm:text-base">คอนแทคร้าน</span>
+                    <span class="block text-[11px] text-coffee-bean/70 font-light">Contact Us</span>
+                </div>
+            </button>
+
+            <!-- ปุ่ม 6: ลิงค์คิวงาน (สำหรับกดจองคิว) -->
+            <a href="#booking" onclick="openModal('booking-modal'); return false;" class="btn-hover-effect bg-cotton-rose/80 hover:bg-cotton-rose text-coffee-bean rounded-3xl p-4 coquette-card-border flex flex-col items-center justify-center text-center gap-2 group">
+                <div class="w-10 h-10 rounded-full bg-[#FFFDF8] flex items-center justify-center text-coffee-bean border border-coffee-bean/15 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-calendar-plus text-base"></i>
+                </div>
+                <div>
+                    <span class="block font-medium text-sm sm:text-base">ลิงค์คิวงาน</span>
+                    <span class="block text-[11px] text-coffee-bean/70 font-light">จองคิว / สั่งงาน</span>
+                </div>
+            </a>
+
+            <!-- ปุ่ม 7: ดูคิวงาน (เช็กสถานะคิวปัจจุบัน) -->
+            <button onclick="openModal('queue-modal')" class="btn-hover-effect bg-[#FFFDF8]/95 hover:bg-lemon-chiffon/50 text-coffee-bean rounded-3xl p-4 coquette-card-border flex flex-col items-center justify-center text-center gap-2 group">
+                <div class="w-10 h-10 rounded-full bg-lemon-chiffon/80 flex items-center justify-center text-coffee-bean border border-coffee-bean/15 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-list-check text-base"></i>
+                </div>
+                <div>
+                    <span class="block font-medium text-sm sm:text-base">ดูคิวงาน</span>
+                    <span class="block text-[11px] text-coffee-bean/70 font-light">เช็กสถานะคิว</span>
+                </div>
+            </button>
+
+        </nav>
+
+        <!-- ส่วนท้าย (Footer) -->
+        <footer class="text-center text-xs text-coffee-bean/60 pb-6">
+            <p>୨୧ ┈┈┈┈┈┈┈┈┈┈┈┈ ୨୧</p>
+            <p class="mt-2">© 2026 Aom Jelly Store • Thank you for supporting</p>
+        </footer>
+
+    </main>
+
+    <!-- ==========================================
+         MODALS (หน้าต่างป๊อปอัปเมื่อกดปุ่มต่างๆ เพื่อให้ใช้งานได้จริง)
+         ========================================== -->
+
+    <!-- 1. Modal ขยายรูปรายละเอียด -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-coffee-bean/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'detail-modal')">
+        <div class="bg-ivory-mist w-full max-w-md rounded-3xl p-4 sm:p-5 coquette-card-border shadow-2xl relative animate-fade-in max-h-[88vh] overflow-y-auto no-scrollbar">
+            <div class="flex justify-between items-center mb-3 pb-2 border-b border-coffee-bean/10">
+                <h3 class="font-semibold text-base">รายละเอียดและเรทราคา</h3>
+                <button onclick="closeModal('detail-modal')" class="w-8 h-8 rounded-full bg-soft-blush flex items-center justify-center text-coffee-bean hover:bg-cotton-rose">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="space-y-4 text-coffee-bean">
+                <!-- หมวดที่ 1 -->
+                <div class="bg-white rounded-2xl p-4 border border-coffee-bean/20 shadow-xs">
+                    <h4 class="text-sm font-semibold bg-soft-blush text-coffee-bean px-3.5 py-1 rounded-full inline-block mb-3 border border-coffee-bean/15">
+                        🎀 เว็บไซต์หน้าร้าน only
+                    </h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex justify-between items-center border-b border-dashed border-coffee-bean/15 pb-1.5">
+                            <span>ไม่เกิน 400 lines</span>
+                            <span class="font-semibold bg-lemon-chiffon px-2.5 py-0.5 rounded-lg">149 ฿</span>
+                        </li>
+                        <li class="flex justify-between items-center border-b border-dashed border-coffee-bean/15 pb-1.5">
+                            <span>401–600</span>
+                            <span class="font-semibold bg-lemon-chiffon px-2.5 py-0.5 rounded-lg">189 ฿</span>
+                        </li>
+                        <li class="flex justify-between items-center border-b border-dashed border-coffee-bean/15 pb-1.5">
+                            <span>601–1,000</span>
+                            <span class="font-semibold bg-lemon-chiffon px-2.5 py-0.5 rounded-lg">239 ฿</span>
+                        </li>
+                        <li class="flex justify-between items-center border-b border-dashed border-coffee-bean/15 pb-1.5">
+                            <span>1,001–1,300</span>
+                            <span class="font-semibold bg-lemon-chiffon px-2.5 py-0.5 rounded-lg">299 ฿</span>
+                        </li>
+                        <li class="flex justify-between items-center pt-0.5">
+                            <span>1,301–1,500</span>
+                            <span class="font-semibold bg-lemon-chiffon px-2.5 py-0.5 rounded-lg">349 ฿</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- หมวดที่ 2 -->
+                <div class="bg-white rounded-2xl p-4 border border-coffee-bean/20 shadow-xs">
+                    <h4 class="text-sm font-semibold bg-cotton-rose text-coffee-bean px-3.5 py-1 rounded-full inline-block mb-3 border border-coffee-bean/15">
+                        ✨ เว็บไซต์แบบเต็มระบบ หน้าร้าน หลังร้าน
+                    </h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex justify-between items-center border-b border-dashed border-coffee-bean/15 pb-1.5">
+                            <span>600–1,000</span>
+                            <span class="font-semibold bg-soft-blush px-2.5 py-0.5 rounded-lg">599 ฿</span>
+                        </li>
+                        <li class="flex justify-between items-center border-b border-dashed border-coffee-bean/15 pb-1.5">
+                            <span>1,001–1,400</span>
+                            <span class="font-semibold bg-soft-blush px-2.5 py-0.5 rounded-lg">799 ฿</span>
+                        </li>
+                        <li class="flex justify-between items-center border-b border-dashed border-coffee-bean/15 pb-1.5">
+                            <span>1,401–1,600</span>
+                            <span class="font-semibold bg-soft-blush px-2.5 py-0.5 rounded-lg">999 ฿</span>
+                        </li>
+                        <li class="flex justify-between items-center border-b border-dashed border-coffee-bean/15 pb-1.5">
+                            <span>1,601–2,000</span>
+                            <span class="font-semibold bg-soft-blush px-2.5 py-0.5 rounded-lg">1,199 ฿</span>
+                        </li>
+                        <li class="flex justify-between items-center pt-0.5">
+                            <span>2,001–2,500</span>
+                            <span class="font-semibold bg-soft-blush px-2.5 py-0.5 rounded-lg">1,499฿</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Modal ตัวอย่างงาน (Portfolio) -->
+    <div id="portfolio-modal" class="fixed inset-0 z-50 hidden bg-coffee-bean/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'portfolio-modal')">
+        <div class="bg-ivory-mist w-full max-w-md rounded-3xl p-5 coquette-card-border shadow-2xl max-h-[88vh] overflow-y-auto no-scrollbar">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-semibold text-base flex items-center gap-2">
+                    <i class="fa-solid fa-images text-coffee-bean"></i> ตัวอย่างผลงาน (Portfolio)
+                </h3>
+                <button onclick="closeModal('portfolio-modal')" class="w-8 h-8 rounded-full bg-soft-blush flex items-center justify-center text-coffee-bean hover:bg-cotton-rose">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs text-coffee-bean/75 mb-3">แตะที่รายการด้านล่างเพื่อเปิดดูหน้าเว็บไซต์ตัวอย่างจริงได้เลยค่ะ 🎀</p>
+            <div class="space-y-2.5">
+                <a href="https://pestel22.cozyw75.workers.dev" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-soft-blush/85 hover:bg-soft-blush border border-coffee-bean/20 transition group">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-8 h-8 rounded-full bg-[#FFFDF8] flex items-center justify-center text-xs font-semibold border border-coffee-bean/15 shrink-0">01</span>
+                        <div class="truncate">
+                            <p class="text-sm font-medium">ตัวอย่างงานที่ 1</p>
+                            <p class="text-[11px] text-coffee-bean/70 truncate">pestel22.cozyw75.workers.dev</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60 group-hover:opacity-100 shrink-0 ml-2"></i>
+                </a>
+
+                <a href="https://bubu.cozyw75.workers.dev" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-lemon-chiffon/90 hover:bg-lemon-chiffon border border-coffee-bean/20 transition group">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-8 h-8 rounded-full bg-[#FFFDF8] flex items-center justify-center text-xs font-semibold border border-coffee-bean/15 shrink-0">02</span>
+                        <div class="truncate">
+                            <p class="text-sm font-medium">ตัวอย่างงานที่ 2</p>
+                            <p class="text-[11px] text-coffee-bean/70 truncate">bubu.cozyw75.workers.dev</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60 group-hover:opacity-100 shrink-0 ml-2"></i>
+                </a>
+
+                <a href="https://pebpay.cozyw75.workers.dev" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-cotton-rose/80 hover:bg-cotton-rose border border-coffee-bean/20 transition group">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-8 h-8 rounded-full bg-[#FFFDF8] flex items-center justify-center text-xs font-semibold border border-coffee-bean/15 shrink-0">03</span>
+                        <div class="truncate">
+                            <p class="text-sm font-medium">ตัวอย่างงานที่ 3</p>
+                            <p class="text-[11px] text-coffee-bean/70 truncate">pebpay.cozyw75.workers.dev</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60 group-hover:opacity-100 shrink-0 ml-2"></i>
+                </a>
+
+                <a href="https://greenone.cozyw75.workers.dev" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-[#FFFDF8] hover:bg-lemon-chiffon/60 border border-coffee-bean/20 transition group">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-8 h-8 rounded-full bg-lemon-chiffon/80 flex items-center justify-center text-xs font-semibold border border-coffee-bean/15 shrink-0">04</span>
+                        <div class="truncate">
+                            <p class="text-sm font-medium">ตัวอย่างงานที่ 4</p>
+                            <p class="text-[11px] text-coffee-bean/70 truncate">greenone.cozyw75.workers.dev</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60 group-hover:opacity-100 shrink-0 ml-2"></i>
+                </a>
+
+                <a href="https://small-wind-001f.cozyw75.workers.dev" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-soft-blush/85 hover:bg-soft-blush border border-coffee-bean/20 transition group">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-8 h-8 rounded-full bg-[#FFFDF8] flex items-center justify-center text-xs font-semibold border border-coffee-bean/15 shrink-0">05</span>
+                        <div class="truncate">
+                            <p class="text-sm font-medium">ตัวอย่างงานที่ 5</p>
+                            <p class="text-[11px] text-coffee-bean/70 truncate">small-wind-001f.cozyw75.workers.dev</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60 group-hover:opacity-100 shrink-0 ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Modal คอนแทคร้าน (Contact) -->
+    <div id="contact-modal" class="fixed inset-0 z-50 hidden bg-coffee-bean/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'contact-modal')">
+        <div class="bg-ivory-mist w-full max-w-md rounded-3xl p-5 coquette-card-border shadow-2xl">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-semibold text-base flex items-center gap-2">
+                    <i class="fa-solid fa-heart text-coffee-bean"></i> ช่องทางติดต่อร้าน
+                </h3>
+                <button onclick="closeModal('contact-modal')" class="w-8 h-8 rounded-full bg-soft-blush flex items-center justify-center text-coffee-bean hover:bg-cotton-rose">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="space-y-2.5">
+                <a href="https://lin.ee/Ojsojmq" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-lemon-chiffon hover:bg-[#f9ecaa] border border-coffee-bean/20 transition">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-brands fa-line text-xl text-coffee-bean"></i>
+                        <div>
+                            <p class="text-sm font-medium">Line Official</p>
+                            <p class="text-xs text-coffee-bean/70">@855oiyqs</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60"></i>
+                </a>
+                <a href="https://www.instagram.com/a0mj3lly.ig?fqnt=Nm9jcXNtcm5xcWty" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-soft-blush hover:bg-cotton-rose border border-coffee-bean/20 transition">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-brands fa-instagram text-xl text-coffee-bean"></i>
+                        <div>
+                            <p class="text-sm font-medium">Instagram</p>
+                            <p class="text-xs text-coffee-bean/70">a0mj3lly.ig</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60"></i>
+                </a>
+                <a href="https://www.facebook.com/aomjellyjubjub?" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-white hover:bg-cotton-rose/40 border border-coffee-bean/20 transition">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-brands fa-facebook text-xl text-coffee-bean"></i>
+                        <div>
+                            <p class="text-sm font-medium">Facebook</p>
+                            <p class="text-xs text-coffee-bean/70">Natthakan Noisuwan</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Modal ลิงค์คิวงาน (ฟอร์มจองคิวเบื้องต้น) -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-coffee-bean/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'booking-modal')">
+        <div class="bg-ivory-mist w-full max-w-md rounded-3xl p-5 coquette-card-border shadow-2xl">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="font-semibold text-base flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-plus text-coffee-bean"></i> จองคิวงาน / ส่งบรีฟ
+                </h3>
+                <button onclick="closeModal('booking-modal')" class="w-8 h-8 rounded-full bg-soft-blush flex items-center justify-center text-coffee-bean hover:bg-cotton-rose">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="handleBookingSubmit(event)" class="space-y-3 text-sm">
+                <div>
+                    <label class="block text-xs font-medium mb-1">ชื่อเล่น / ชื่อแอคเคาท์</label>
+                    <input type="text" required placeholder="เช่น น้องมายด์ / @mind_xx" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-coffee-bean/25 focus:outline-none focus:border-coffee-bean">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium mb-1">ประเภทงานที่ต้องการสั่ง</label>
+                    <select class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-coffee-bean/25 focus:outline-none focus:border-coffee-bean">
+                        <option>ออกแบบโลโก้ร้าน</option>
+                        <option>ป้ายบัญชี / ป้ายรีวิว</option>
+                        <option>ภาพวาดประกอบ</option>
+                        <option>อื่นๆ (ระบุในรายละเอียด)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium mb-1">รายละเอียดงานเบื้องต้น</label>
+                    <textarea rows="3" required placeholder="แจ้งโทนสี หรือรายละเอียดที่ต้องการได้เลยค่ะ..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-coffee-bean/25 focus:outline-none focus:border-coffee-bean"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-coffee-bean text-ivory-mist font-medium hover:bg-[#5c3f2b] transition shadow-md">
+                    ส่งข้อมูลจองคิว ✨
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. Modal ดูคิวงาน (ตารางสถานะคิว) -->
+    <div id="queue-modal" class="fixed inset-0 z-50 hidden bg-coffee-bean/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'queue-modal')">
+        <div class="bg-ivory-mist w-full max-w-md rounded-3xl p-5 coquette-card-border shadow-2xl">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="font-semibold text-base flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-coffee-bean"></i> ตารางเช็กสถานะคิวงาน
+                </h3>
+                <button onclick="closeModal('queue-modal')" class="w-8 h-8 rounded-full bg-soft-blush flex items-center justify-center text-coffee-bean hover:bg-cotton-rose">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs text-coffee-bean/70 mb-3">อัปเดตล่าสุด: วันนี้ (คิวว่างพร้อมรับงาน 2 คิว)</p>
+            
+            <div class="space-y-2 text-xs sm:text-sm">
+                <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-coffee-bean/15">
+                    <div>
+                        <span class="font-semibold">Q1. คุณน้ำหวาน</span>
+                        <p class="text-[11px] text-coffee-bean/70">โลโก้ร้าน + ป้ายบัญชี</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-lemon-chiffon text-coffee-bean font-medium text-xs border border-coffee-bean/20">กำลังร่างแบบ</span>
+                </div>
+                <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-coffee-bean/15">
+                    <div>
+                        <span class="font-semibold">Q2. คุณ @ploy_shop</span>
+                        <p class="text-[11px] text-coffee-bean/70">เซ็ตป้ายโปรโมชัน</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-cotton-rose text-coffee-bean font-medium text-xs border border-coffee-bean/20">รอตรวจงาน</span>
+                </div>
+                <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-coffee-bean/15">
+                    <div>
+                        <span class="font-semibold">Q3. คุณฟ้าใส</span>
+                        <p class="text-[11px] text-coffee-bean/70">งานวาดมินิมอล</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-soft-blush text-coffee-bean font-medium text-xs border border-coffee-bean/20">โอนมัดจำแล้ว</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- กล่องแจ้งเตือนเมื่อกดส่งฟอร์ม (แทนการใช้ alert) -->
+    <div id="toast-message" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-coffee-bean text-ivory-mist px-5 py-3 rounded-full shadow-lg text-xs sm:text-sm flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-lemon-chiffon"></i>
+        <span id="toast-text">บันทึกข้อมูลเรียบร้อยแล้วค่ะ!</span>
+    </div>
+
+    <!-- ปุ่มกดเปิด-ปิดเพลงบรรเลงเบาๆ (ลอยมุมขวาล่าง) -->
+    <button id="music-toggle-btn" onclick="toggleMusic()" aria-label="เปิดหรือปิดเพลง" class="fixed bottom-5 right-5 z-40 bg-soft-blush hover:bg-cotton-rose text-coffee-bean px-4 py-2.5 rounded-full coquette-card-border coquette-shadow flex items-center gap-2 text-xs sm:text-sm font-medium btn-hover-effect">
+        <span id="music-icon-wrapper" class="w-6 h-6 rounded-full bg-ivory-mist flex items-center justify-center border border-coffee-bean/20">
+            <i id="music-icon" class="fa-solid fa-volume-xmark text-xs"></i>
+        </span>
+        <span id="music-label">เปิดเพลง</span>
+    </button>
+
+    <!-- JavaScript ควบคุมการทำงานของ Modal และการแจ้งเตือน -->
+    <script>
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden'; // ป้องกันพื้นหลังเลื่อน
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function closeModalOnBackdrop(event, modalId) {
+            if (event.target.id === modalId) {
+                closeModal(modalId);
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-message');
+            const toastText = document.getElementById('toast-text');
+            toastText.textContent = message;
+            toast.classList.remove('hidden');
+            
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+            closeModal('booking-modal');
+            event.target.reset();
+            showToast('ส่งคำขอจองคิวเรียบร้อย! ทางร้านจะรีบติดต่อกลับค่ะ 🎀');
+        }
+
+        // ==========================================
+        // ระบบเพลงบรรเลงเบาๆ สไตล์ Music Box (ไม่ติดลิขสิทธิ์ 100%)
+        // ใช้ Web Audio API สร้างเสียงเปียโน/กล่องดนตรีละมุนๆ ในตัว
+        // ==========================================
+        let audioCtx = null;
+        let isPlaying = false;
+        let musicInterval = null;
+        let noteIndex = 0;
+
+        // ทำนองเพลงหวานๆ สบายหู คีย์ C Major / F Major (ความถี่ Hz)
+        const melodyNotes = [
+            523.25, 659.25, 783.99, 659.25, // C5 E5 G5 E5
+            587.33, 698.46, 880.00, 698.46, // D5 F5 A5 F5
+            659.25, 783.99, 987.77, 783.99, // E5 G5 B5 G5
+            587.33, 659.25, 523.25, 0       // D5 E5 C5 (พัก)
+        ];
+
+        function playSoftNote(freq) {
+            if (!audioCtx || freq === 0) return;
+
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            // ใช้คลื่น Sine ผสมเสียงนุ่มๆ คล้ายกล่องดนตรี (Music Box)
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            // ค่อยๆ ดังขึ้นและจางหายไปอย่างนุ่มนวล
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.045, now + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + 1.45);
+        }
+
+        function toggleMusic() {
+            const btn = document.getElementById('music-toggle-btn');
+            const icon = document.getElementById('music-icon');
+            const label = document.getElementById('music-label');
+
+            if (!isPlaying) {
+                // สร้าง AudioContext เมื่อผู้ใช้กดปุ่มครั้งแรก
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                isPlaying = true;
+                btn.classList.add('music-playing', 'bg-lemon-chiffon');
+                btn.classList.remove('bg-soft-blush');
+                icon.className = 'fa-solid fa-music text-xs';
+                label.textContent = 'กำลังเล่นเพลง';
+
+                // เล่นโน้ตแรกทันที และวนเล่นทุกๆ 750ms
+                playSoftNote(melodyNotes[noteIndex]);
+                noteIndex = (noteIndex + 1) % melodyNotes.length;
+
+                musicInterval = setInterval(() => {
+                    if (isPlaying) {
+                        playSoftNote(melodyNotes[noteIndex]);
+                        noteIndex = (noteIndex + 1) % melodyNotes.length;
+                    }
+                }, 750);
+            } else {
+                isPlaying = false;
+                clearInterval(musicInterval);
+                btn.classList.remove('music-playing', 'bg-lemon-chiffon');
+                btn.classList.add('bg-soft-blush');
+                icon.className = 'fa-solid fa-volume-xmark text-xs';
+                label.textContent = 'เปิดเพลง';
+            }
+        }
+    </script>
+</body>
+</html>
